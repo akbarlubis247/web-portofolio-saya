@@ -17,7 +17,7 @@
       "dest": "/public/storage/$1"
     },
     {
-      "src": "/(.*\\.(ico|svg|css|js|png|jpg|jpeg|gif|webp|woff|woff2|ttf|eot|txt))",
+      "src": "/(.*\\.(ico|svg|css|js|png|jpg|jpeg|gif|webp|avif|woff|woff2|ttf|eot|txt))",
       "dest": "/public/$1"
     },
     {
@@ -38,7 +38,6 @@
     "CACHE_STORE": "array",
     "SESSION_DRIVER": "cookie",
     "LOG_CHANNEL": "stderr",
-    "DB_CONNECTION": "pgsql",
     "DB_SSLMODE": "require"
   }
 }

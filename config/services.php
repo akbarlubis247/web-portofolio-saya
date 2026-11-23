@@ -3,7 +3,7 @@
 return [
 
     'supabase' => [
-        'url' => env('SUPABASE_URL'),
+        'url' => env('SUPABASE_URL') ?: env('NEXT_PUBLIC_SUPABASE_URL'),
         'service_role_key' => env('SUPABASE_SERVICE_ROLE_KEY'),
     ],
 

@@ -16,7 +16,11 @@ $hasPgsqlConfig = ! empty($pgsqlUrl) || $hasRemotePgsqlHost;
 
 $defaultConnection = env('DB_CONNECTION');
 if ($isVercel) {
-    if (! $defaultConnection || ($defaultConnection === 'pgsql' && ! $hasPgsqlConfig)) {
+    $mysqlHost = env('DB_HOST');
+    $hasRemoteMysqlHost = ! empty($mysqlHost) && ! in_array($mysqlHost, ['127.0.0.1', 'localhost'], true);
+    $isLocalMysql = in_array($defaultConnection, ['mysql', 'mariadb'], true) && ! $hasRemoteMysqlHost;
+
+    if (! $defaultConnection || ($defaultConnection === 'pgsql' && ! $hasPgsqlConfig) || $isLocalMysql) {
         $defaultConnection = $hasPgsqlConfig ? 'pgsql' : 'sqlite';
     }
 } else {

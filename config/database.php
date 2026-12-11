@@ -65,7 +65,7 @@ return [
         'sqlite' => [
             'driver' => 'sqlite',
             'url' => env('DB_URL'),
-            'database' => env('DB_DATABASE', $isVercel ? '/tmp/database.sqlite' : database_path('database.sqlite')),
+            'database' => $isVercel ? '/tmp/database.sqlite' : env('DB_DATABASE', database_path('database.sqlite')),
             'prefix' => '',
             'foreign_key_constraints' => env('DB_FOREIGN_KEYS', true),
             'busy_timeout' => null,
